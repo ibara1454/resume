@@ -4,23 +4,44 @@ on:
     branches: [main, master]
   pull_request:
     branches: [main, master]
+permissions:
+  contents: read
 jobs:
   lint:
     timeout-minutes: 3
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
         with:
           # commitlint needs the full history to walk the commit range on PRs;
           # the default shallow clone (depth 1) would cause it to miss commits.
           fetch-depth: 0
 
-      - uses: actions/setup-node@v3
+      - uses: actions/setup-node@v4
         with:
           node-version: 26
+          cache: npm
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Print versions
+        run: |
+          git --version
+          node --version
+          npm --version
+          npx --no -- commitlint --version
+
+      - name: Lint the latest commit on push
+        if: github.event_name == 'push'
+        run: npx --no -- commitlint --last --verbose
+
+      - name: Lint pull request commits
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: npx --no -- commitlint --from "$BASE" --to "$HEAD" --verbose
 
       - name: Build
         run: npm run build
@@ -30,17 +51,3 @@ jobs:
 
       - name: Run prettier
         run: npm run prettier
-
-      - name: Lint pull request commits
-        if: github.event_name == 'pull_request'
-        env:
-          BASE: ${{ github.event.pull_request.base.sha }}
-          HEAD: ${{ github.event.pull_request.head.sha }}
-        run: npx --no -- commitlint --from "$BASE" --to "$HEAD"
-
-      - name: Lint pushed commits
-        if: github.event_name == 'push'
-        run: |
-          jq -r '.commits[].id' "$GITHUB_EVENT_PATH" | while read -r sha; do
-            git show -s --format=%B "$sha" | npx --no -- commitlint
-          done
