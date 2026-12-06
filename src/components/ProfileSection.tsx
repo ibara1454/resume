@@ -1,6 +1,6 @@
 'use client';
 
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import FontAwesomeIcon from './FontAwesomeIcon';
 import { faGithub, faLinkedinIn } from '@fortawesome/free-brands-svg-icons';
 import { faEnvelope } from '@fortawesome/free-regular-svg-icons';
 import { faEarthAsia } from '@fortawesome/free-solid-svg-icons';
@@ -67,7 +67,6 @@ export default function ProfileSection({
                 <FontAwesomeIcon
                   icon={faEnvelope}
                   size="xs"
-                  fixedWidth
                   className="text-gray-500 mr-2"
                 />
                 <Text text={email} />
@@ -84,7 +83,6 @@ export default function ProfileSection({
                   <FontAwesomeIcon
                     icon={faGithub}
                     size="xs"
-                    fixedWidth
                     className="text-gray-500 mr-2"
                   />
                   <Text text={`github.com/${githubId}`} />
@@ -102,7 +100,6 @@ export default function ProfileSection({
                   <FontAwesomeIcon
                     icon={faLinkedinIn}
                     size="xs"
-                    fixedWidth
                     className="text-gray-500 mr-2"
                   />
                   <Text text={`linkedin.com/in/${linkedInId}`} />
@@ -113,7 +110,6 @@ export default function ProfileSection({
               <FontAwesomeIcon
                 icon={faEarthAsia}
                 size="xs"
-                fixedWidth
                 className="text-gray-500 mr-2"
               />
               <Text text={`${city}, ${country}`} />
