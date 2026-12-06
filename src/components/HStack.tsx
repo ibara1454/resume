@@ -2,11 +2,7 @@ import clsx from 'clsx';
 
 type GapLevel = '0' | '1' | '2' | '3' | '4';
 type HorizontalAlign =
-  | 'start'
-  | 'center'
-  | 'end'
-  | 'space-between'
-  | 'space-around';
+  'start' | 'center' | 'end' | 'space-between' | 'space-around';
 type VerticalAlign = 'start' | 'center' | 'end' | 'stretch';
 
 interface HStackProps {

@@ -1,6 +1,6 @@
 'use client';
 
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import FontAwesomeIcon from './FontAwesomeIcon';
 import { faArrowUpRightFromSquare } from '@fortawesome/free-solid-svg-icons';
 import clsx from 'clsx';
 import Text from './Text';

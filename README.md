@@ -18,7 +18,7 @@ Any static assets, such as images, can be placed in the `public/` directory.
 
 ## 🧞 Commands
 
-Valid commands are:
+Use Node.js 26.x. From the project root:
 
 | Command           | Action                                       |
 | :---------------- | :------------------------------------------- |

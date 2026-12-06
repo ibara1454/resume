@@ -17,7 +17,7 @@ jobs:
 
       - uses: actions/setup-node@v3
         with:
-          node-version: 20
+          node-version: 26
 
       - name: Install dependencies
         run: npm ci
@@ -31,5 +31,16 @@ jobs:
       - name: Run prettier
         run: npm run prettier
 
-      - name: Lint commit messages
-        uses: wagoid/commitlint-github-action@v6
+      - name: Lint pull request commits
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: npx --no -- commitlint --from "$BASE" --to "$HEAD"
+
+      - name: Lint pushed commits
+        if: github.event_name == 'push'
+        run: |
+          jq -r '.commits[].id' "$GITHUB_EVENT_PATH" | while read -r sha; do
+            git show -s --format=%B "$sha" | npx --no -- commitlint
+          done
